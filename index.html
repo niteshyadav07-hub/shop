@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Picks — Affiliate Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #F2F0E6;
+    --paper-card: #FBFAF5;
+    --ink: #20231F;
+    --ink-soft: #5B5F56;
+    --forest: #2C4A3B;
+    --forest-dark: #1E3329;
+    --mustard: #E0A93E;
+    --mustard-dark: #C8901F;
+    --berry: #A23E48;
+    --line: rgba(32,35,31,0.14);
+    --shadow: 0 1px 2px rgba(32,35,31,0.06);
+    --shadow-lift: 0 18px 30px -14px rgba(32,35,31,0.35);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(32,35,31,0.05) 1px, transparent 1px) 0 0/22px 22px,
+      var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection{ background: var(--mustard); color: var(--ink); }
+
+  a{ color:inherit; }
+
+  .wrap{
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- Header ---------- */
+
+  header{
+    padding: 48px 0 28px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-top{
+    display:flex;
+    justify-content: space-between;
+    align-items:flex-start;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--forest);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom: 14px;
+  }
+
+  .eyebrow svg{ width:14px; height:14px; }
+
+  h1.site-title{
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(34px, 5vw, 54px);
+    line-height: 1.05;
+    margin: 0 0 10px;
+    outline: none;
+    max-width: 14ch;
+  }
+
+  .site-title:focus, .site-tagline:focus{
+    background: rgba(224,169,62,0.16);
+    border-radius: 4px;
+  }
+
+  .site-tagline{
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin: 0;
+    outline:none;
+    line-height:1.5;
+  }
+
+  .editable-hint{
+    font-size: 11px;
+    color: var(--ink-soft);
+    opacity: 0.55;
+    margin-top: 6px;
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  .admin-only{ display:none; }
+
+  .admin-pill{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-soft);
+  }
+  .admin-pill:hover{ border-color: var(--ink); color: var(--ink); }
+
+  .header-actions{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+  }
+
+  button{ font-family:'Inter', sans-serif; cursor:pointer; }
+
+  .btn{
+    border:none;
+    border-radius: 999px;
+    padding: 13px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn:active{ transform: translateY(1px); }
+
+  .btn-primary{
+    background: var(--forest);
+    color: #fff;
+    box-shadow: var(--shadow);
+  }
+  .btn-primary:hover{ background: var(--forest-dark); box-shadow: var(--shadow-lift); }
+
+  .btn-ghost{
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-ghost:hover{ border-color: var(--ink); }
+
+  .menu-wrap{ position:relative; }
+  .menu{
+    position:absolute;
+    right:0; top: calc(100% + 8px);
+    background: var(--paper-card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    box-shadow: var(--shadow-lift);
+    width: 200px;
+    padding:6px;
+    display:none;
+    z-index: 20;
+  }
+  .menu.open{ display:block; }
+  .menu button{
+    width:100%;
+    text-align:left;
+    background:none;
+    border:none;
+    padding:10px 12px;
+    border-radius:8px;
+    font-size:13px;
+    color: var(--ink);
+  }
+  .menu button:hover{ background: var(--paper); }
+  .menu button.danger{ color: var(--berry); }
+  .menu hr{ border:none; border-top:1px solid var(--line); margin:6px 0; }
+
+  /* ---------- Filters ---------- */
+
+  .filters{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    padding: 22px 0 6px;
+  }
+  .chip{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border:1px solid var(--line);
+    background: transparent;
+    color: var(--ink-soft);
+    transition: all .15s ease;
+  }
+  .chip.active{
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .chip:hover:not(.active){ border-color: var(--ink); color: var(--ink); }
+
+  /* ---------- Tip banner ---------- */
+
+  .tip{
+    margin-top: 22px;
+    background: rgba(44,74,59,0.06);
+    border: 1px dashed rgba(44,74,59,0.35);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--forest-dark);
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    line-height:1.5;
+  }
+  .tip strong{ color: var(--forest); }
+
+  /* ---------- Grid ---------- */
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+    gap: 36px 26px;
+    padding: 44px 0 80px;
+  }
+
+  .card{
+    position:relative;
+    margin-top: 22px;
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    transition: transform .22s ease, box-shadow .22s ease;
+    opacity:0;
+    transform: translateY(14px) rotate(var(--rot));
+    animation: cardIn .5s ease forwards;
+  }
+  .card:nth-child(3n+1){ --rot: -1.4deg; }
+  .card:nth-child(3n+2){ --rot: 0.9deg; }
+  .card:nth-child(3n+3){ --rot: -0.5deg; }
+
+  @keyframes cardIn{
+    to{ opacity:1; transform: translateY(0) rotate(var(--rot)); }
+  }
+
+  .card:hover{
+    transform: rotate(0deg) translateY(-6px);
+    box-shadow: var(--shadow-lift);
+    z-index: 5;
+  }
+
+  .pin{
+    position:absolute;
+    top: -22px; left: 50%;
+    transform: translateX(-50%);
+    width: 9px; height: 9px;
+    border-radius:50%;
+    background: var(--forest);
+    box-shadow: 0 0 0 4px var(--paper);
+  }
+  .thread{
+    position:absolute;
+    top: -16px; left:50%;
+    width:1.5px; height:18px;
+    background: var(--ink-soft);
+    opacity:0.45;
+    transform: translateX(-50%) rotate(8deg);
+  }
+  .hole{
+    position:absolute;
+    top:-6px; left:50%;
+    transform: translateX(-50%);
+    width:11px; height:11px;
+    border-radius:50%;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    z-index:2;
+  }
+
+  .card-media{
+    position:relative;
+    aspect-ratio: 1 / 1;
+    overflow:hidden;
+    border-radius: 16px 16px 0 0;
+    background: var(--paper);
+  }
+  .card-media img{
+    width:100%; height:100%;
+    object-fit: cover;
+    display:block;
+  }
+
+  .card-cat{
+    position:absolute;
+    top:10px; left:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.88);
+    padding: 4px 9px;
+    border-radius: 999px;
+    color: var(--forest-dark);
+  }
+
+  .card-tools{
+    position:absolute;
+    top:8px; right:8px;
+    display:flex;
+    gap:6px;
+    opacity:0;
+    transition: opacity .15s ease;
+  }
+  .card:hover .card-tools{ opacity:1; }
+  .icon-btn{
+    width:28px; height:28px;
+    border-radius:50%;
+    border:none;
+    background: rgba(255,255,255,0.92);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: var(--shadow);
+  }
+  .icon-btn svg{ width:14px; height:14px; }
+  .icon-btn.danger svg{ stroke: var(--berry); }
+
+  .card-body{
+    padding: 16px 16px 18px;
+  }
+
+  .card-title{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height:1.25;
+    margin: 0 0 6px;
+  }
+
+  .card-note{
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height:1.5;
+    margin: 0 0 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow:hidden;
+  }
+
+  .card-foot{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .price{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--ink);
+    font-weight:500;
+  }
+  .price:empty::before{ content:''; }
+
+  .shop-btn{
+    background: var(--mustard);
+    color: var(--forest-dark);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    transition: background .15s ease, transform .15s ease;
+    white-space:nowrap;
+  }
+  .shop-btn:hover{ background: var(--mustard-dark); transform: translateX(2px); }
+
+  /* ---------- Empty state ---------- */
+
+  .empty{
+    padding: 70px 20px;
+    text-align:center;
+    border: 1px dashed var(--line);
+    border-radius: 18px;
+    margin-top: 36px;
+  }
+  .empty svg{ width:46px; height:46px; color: var(--forest); margin-bottom: 16px; }
+  .empty h2{
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-weight:600;
+    font-size: 24px;
+    margin: 0 0 8px;
+  }
+  .empty p{
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 0 0 22px;
+  }
+
+  /* ---------- Modal ---------- */
+
+  .overlay{
+    position:fixed; inset:0;
+    background: rgba(20,22,18,0.45);
+    display:none;
+    align-items:flex-start;
+    justify-content:center;
+    padding: 5vh 18px;
+    z-index: 100;
+    overflow-y:auto;
+    backdrop-filter: blur(2px);
+  }
+  .overlay.open{ display:flex; }
+
+  .modal{
+    background: var(--paper-card);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 480px;
+    padding: 28px;
+    box-shadow: var(--shadow-lift);
+    animation: modalIn .25s ease;
+  }
+  @keyframes modalIn{
+    from{ opacity:0; transform: translateY(16px) scale(.98); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
+
+  .modal h3{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size: 24px;
+    margin: 0 0 20px;
+  }
+
+  .field{ margin-bottom: 16px; }
+  .field label{
+    display:block;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .field input[type=text],
+  .field input[type=url],
+  .field textarea{
+    width:100%;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 14px;
+    font-family:'Inter', sans-serif;
+    color: var(--ink);
+    resize: vertical;
+  }
+  .field input:focus, .field textarea:focus{
+    outline: none;
+    border-color: var(--forest);
+  }
+  .field-row{ display:flex; gap:12px; }
+  .field-row .field{ flex:1; }
+
+  .uploader{
+    border: 1.5px dashed var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    text-align:center;
+    cursor:pointer;
+    transition: border-color .15s ease, background .15s ease;
+    position:relative;
+  }
+  .uploader:hover{ border-color: var(--forest); background: rgba(44,74,59,0.04); }
+  .uploader input{ position:absolute; inset:0; opacity:0; cursor:pointer; }
+  .uploader svg{ width:24px; height:24px; color: var(--ink-soft); margin-bottom: 8px; }
+  .uploader p{ margin:0; font-size:13px; color: var(--ink-soft); }
+  .uploader.has-image{ padding:0; overflow:hidden; }
+  .uploader.has-image img{ width:100%; max-height:220px; object-fit:cover; display:block; }
+
+  .modal-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top: 22px;
+  }
+
+  .error-msg{
+    font-size:12px; color: var(--berry);
+    margin-top:6px;
+    display:none;
+  }
+  .error-msg.show{ display:block; }
+
+  /* ---------- Toast ---------- */
+
+  .toast{
+    position:fixed;
+    bottom: 26px; left:50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    opacity:0;
+    transition: all .25s ease;
+    pointer-events:none;
+    z-index: 200;
+    display:flex; align-items:center; gap:8px;
+  }
+  .toast.show{ opacity:1; transform: translateX(-50%) translateY(0); }
+
+  footer{
+    text-align:center;
+    padding: 30px 0 50px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    opacity:0.6;
+  }
+
+  @media (max-width: 560px){
+    .header-top{ flex-direction:column; }
+    .header-actions{ width:100%; }
+    .header-actions .btn-primary{ flex:1; justify-content:center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="header-top">
+      <div>
+        <div class="eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24L4 3a1 1 0 0 0-1 1l.24 5.59a2 2 0 0 0 .59 1.41l9.58 9.59a2 2 0 0 0 2.83 0l4.35-4.35a2 2 0 0 0 0-2.83Z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+          Curated picks
+        </div>
+        <h1 class="site-title" contenteditable="false" spellcheck="false" id="siteTitle">My Favorite Finds</h1>
+        <p class="site-tagline" contenteditable="false" spellcheck="false" id="siteTagline">Things I actually use and recommend — tap a card to shop.</p>
+        <div class="editable-hint admin-only" data-admin-display="block" id="editableHint">↑ click the title or tagline to edit them</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn admin-pill" id="adminToggleBtn">Admin sign in</button>
+        <div class="menu-wrap admin-only" data-admin-display="block" id="menuWrap">
+          <button class="btn btn-ghost" id="menuBtn">⋯</button>
+          <div class="menu" id="menu">
+            <button id="exportBtn">Export backup (.json)</button>
+            <button id="importBtn">Import backup</button>
+            <input type="file" id="importFile" accept="application/json" style="display:none">
+            <hr>
+            <button class="danger" id="clearBtn">Delete all products</button>
+          </div>
+        </div>
+        <button class="btn btn-primary admin-only" data-admin-display="inline-flex" id="addBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+          Add a pick
+        </button>
+      </div>
+    </div>
+
+    <div class="filters" id="filters" style="display:none;"></div>
+  </header>
+
+  <div class="tip admin-only" data-admin-display="flex" id="tipBanner">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <span><strong>Admin view —</strong> only you can see these editing controls. Visitors will see your products but can't add, edit, or delete anything. Add a short note on your site somewhere disclosing that it contains affiliate links (most countries require this).</span>
+  </div>
+
+  <div id="emptyState" class="empty" style="display:none;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24L4 3a1 1 0 0 0-1 1l.24 5.59a2 2 0 0 0 .59 1.41l9.58 9.59a2 2 0 0 0 2.83 0l4.35-4.35a2 2 0 0 0 0-2.83Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+    <h2>No picks yet</h2>
+    <p id="emptyStateMsg">Check back soon — new picks are on the way.</p>
+    <button class="btn btn-primary admin-only" data-admin-display="inline-flex" id="emptyAddBtn">+ Add your first pick</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- Modal -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h3 id="modalTitle">Add a pick</h3>
+    <form id="productForm">
+      <div class="field">
+        <label>Product photo</label>
+        <div class="uploader" id="uploader">
+          <input type="file" id="imageInput" accept="image/*">
+          <div id="uploaderContent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <p>Click to upload an image<br>(it'll be resized automatically)</p>
+          </div>
+        </div>
+        <div class="error-msg" id="imageError">Please add a product photo.</div>
+      </div>
+
+      <div class="field">
+        <label>Product name</label>
+        <input type="text" id="titleInput" placeholder="e.g. Ceramic pour-over coffee dripper">
+        <div class="error-msg" id="titleError">Please add a product name.</div>
+      </div>
+
+      <div class="field">
+        <label>Affiliate link</label>
+        <input type="url" id="linkInput" placeholder="https://...">
+        <div class="error-msg" id="linkError">Please add a valid link (starting with http).</div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Price <span style="opacity:.5;">(optional)</span></label>
+          <input type="text" id="priceInput" placeholder="$24">
+        </div>
+        <div class="field">
+          <label>Category <span style="opacity:.5;">(optional)</span></label>
+          <input type="text" id="catInput" placeholder="Kitchen">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Short note <span style="opacity:.5;">(optional)</span></label>
+        <textarea id="noteInput" rows="2" placeholder="Why you recommend it..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="saveBtn">Save pick</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Admin sign-in modal -->
+<div class="overlay" id="loginOverlay">
+  <div class="modal" style="max-width:360px;">
+    <h3>Admin sign in</h3>
+    <form id="loginForm">
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="loginEmail" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="loginPassword" required autocomplete="current-password">
+      </div>
+      <div class="error-msg" id="loginError">Couldn't sign in — check your email and password.</div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="loginCancelBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Sign in</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>products are stored in a shared database — visitors see the same picks, only the signed-in admin can edit</footer>
+
+<script type="module">
+/* =========================================================================
+   SETUP — connect this site to a free Firebase database (one-time, ~10 min)
+
+   1. Go to https://console.firebase.google.com -> "Add project" (free, no
+      credit card needed) -> give it any name -> finish creation.
+   2. In the left menu: Build -> Firestore Database -> "Create database" ->
+      choose a location -> start in PRODUCTION mode.
+   3. Open the "Rules" tab of Firestore and replace the contents with:
+
+        rules_version = '2';
+        service cloud.firestore {
+          match /databases/{database}/documents {
+            match /products/{productId} {
+              allow read: if true;
+              allow write: if request.auth != null;
+            }
+            match /meta/{docId} {
+              allow read: if true;
+              allow write: if request.auth != null;
+            }
+          }
+        }
+
+      then click "Publish".
+   4. In the left menu: Build -> Authentication -> "Get started" -> enable
+      the "Email/Password" sign-in method.
+   5. Still in Authentication, open the "Users" tab -> "Add user" -> enter
+      the email + password YOU will use to log in as admin. Don't share
+      this login — anyone signed in can edit the site.
+   6. Click the gear icon (top left) -> "Project settings" -> scroll to
+      "Your apps" -> click the </> (web) icon -> register the app (any
+      nickname) -> copy the firebaseConfig object shown and paste it
+      below, replacing the placeholder values.
+   ========================================================================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyDA0UVo3TvnhR-waEIdL_ZOfi66XJrmj6Q",
+  authDomain: "shop-eb170.firebaseapp.com",
+  projectId: "shop-eb170",
+  storageBucket: "shop-eb170.firebasestorage.app",
+  messagingSenderId: "203424906030",
+  appId: "1:203424906030:web:d1bfb2873e7c13de2518bf"
+};
+/* ========================================================================= */
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {
+  getFirestore, collection, doc, addDoc, updateDoc, deleteDoc,
+  onSnapshot, getDoc, setDoc, serverTimestamp, query, orderBy
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import {
+  getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+const isConfigured = firebaseConfig.apiKey !== "YOUR_API_KEY";
+
+if(!isConfigured){
+  document.body.innerHTML = `
+    <div style="max-width:560px;margin:80px auto;padding:32px;font-family:'Inter',sans-serif;background:#FBFAF5;border:1px solid rgba(32,35,31,0.14);border-radius:16px;">
+      <h1 style="font-family:'Fraunces',serif;font-style:italic;font-size:26px;margin-top:0;">One more step</h1>
+      <p style="line-height:1.6;color:#5B5F56;">This site needs to be connected to a free Firebase database before it can go live. Open this HTML file in a text editor, find the setup comment near the top of the &lt;script type="module"&gt; tag, and follow the 6 steps to connect your own project.</p>
+    </div>`;
+  throw new Error('Firebase not configured yet — see setup instructions in the file.');
+}
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+(function(){
+  let products = [];
+  let editingId = null;
+  let activeFilter = 'All';
+  let isAdmin = false;
+  let pendingImage = null;
+
+  const $ = (id) => document.getElementById(id);
+  const grid = $('grid');
+  const overlay = $('overlay');
+  const loginOverlay = $('loginOverlay');
+  const toastEl = $('toast');
+
+  // ---------- Toast ----------
+  let toastTimer;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> toastEl.classList.remove('show'), 2600);
+  }
+
+  function escapeHtml(str){
+    const d = document.createElement('div');
+    d.textContent = str || '';
+    return d.innerHTML;
+  }
+
+  // ---------- Admin state ----------
+  function applyAdminUI(){
+    document.querySelectorAll('.admin-only').forEach(el=>{
+      el.style.display = isAdmin ? (el.dataset.adminDisplay || '') : 'none';
+    });
+    $('siteTitle').contentEditable = isAdmin ? 'true' : 'false';
+    $('siteTagline').contentEditable = isAdmin ? 'true' : 'false';
+    $('adminToggleBtn').textContent = isAdmin ? 'Sign out (admin)' : 'Admin sign in';
+    render();
+  }
+
+  onAuthStateChanged(auth, (user)=>{
+    isAdmin = !!user;
+    applyAdminUI();
+  });
+
+  $('adminToggleBtn').addEventListener('click', ()=>{
+    if(isAdmin){
+      signOut(auth);
+      showToast('Signed out');
+    } else {
+      loginOverlay.classList.add('open');
+    }
+  });
+
+  $('loginCancelBtn').addEventListener('click', ()=> loginOverlay.classList.remove('open'));
+  loginOverlay.addEventListener('click', (e)=>{ if(e.target===loginOverlay) loginOverlay.classList.remove('open'); });
+
+  $('loginForm').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    $('loginError').classList.remove('show');
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.disabled = true;
+    try{
+      await signInWithEmailAndPassword(auth, $('loginEmail').value.trim(), $('loginPassword').value);
+      loginOverlay.classList.remove('open');
+      $('loginForm').reset();
+      showToast('Signed in as admin');
+    }catch(err){
+      $('loginError').classList.add('show');
+    }finally{
+      btn.disabled = false;
+    }
+  });
+
+  // ---------- Data: site meta (title/tagline) ----------
+  const metaRef = doc(db, 'meta', 'site');
+
+  async function loadMeta(){
+    try{
+      const snap = await getDoc(metaRef);
+      if(snap.exists()){
+        const meta = snap.data();
+        if(meta.title) $('siteTitle').textContent = meta.title;
+        if(meta.tagline) $('siteTagline').textContent = meta.tagline;
+      }
+    }catch(e){ /* fine on first run, before any admin write */ }
+  }
+
+  async function saveMeta(){
+    if(!isAdmin) return;
+    try{
+      await setDoc(metaRef, {
+        title: $('siteTitle').textContent.trim(),
+        tagline: $('siteTagline').textContent.trim()
+      }, { merge: true });
+    }catch(e){
+      showToast('Could not save — sign in as admin first.');
+    }
+  }
+
+  // ---------- Data: products (live, shared with every visitor) ----------
+  const productsQuery = query(collection(db, 'products'), orderBy('createdAt', 'desc'));
+  onSnapshot(productsQuery, (snapshot)=>{
+    products = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    render();
+  }, (err)=>{
+    showToast('Could not load products — double-check your Firestore rules.');
+  });
+
+  // ---------- Render ----------
+  function render(){
+    const categories = ['All', ...new Set(products.map(p=>p.category).filter(Boolean))];
+    const filterWrap = $('filters');
+    if(categories.length > 1){
+      filterWrap.style.display = 'flex';
+      filterWrap.innerHTML = categories.map(c =>
+        `<button class="chip ${c===activeFilter?'active':''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+      ).join('');
+      filterWrap.querySelectorAll('.chip').forEach(btn=>{
+        btn.addEventListener('click', ()=>{ activeFilter = btn.dataset.cat; render(); });
+      });
+    } else {
+      filterWrap.style.display = 'none';
+      activeFilter = 'All';
+    }
+
+    const visible = products.filter(p => activeFilter==='All' || p.category===activeFilter);
+
+    $('emptyState').style.display = products.length ? 'none' : 'block';
+    $('emptyStateMsg').textContent = isAdmin
+      ? 'Add your first product — a photo and a link is all you need.'
+      : 'Check back soon — new picks are on the way.';
+    grid.style.display = products.length ? 'grid' : 'none';
+
+    grid.innerHTML = visible.map(p => `
+      <div class="card" data-id="${p.id}">
+        <div class="pin"></div>
+        <div class="thread"></div>
+        <div class="hole"></div>
+        <div class="card-media">
+          <img src="${p.image}" alt="${escapeHtml(p.title)}" loading="lazy">
+          ${p.category ? `<div class="card-cat">${escapeHtml(p.category)}</div>` : ''}
+          <div class="card-tools admin-only" data-admin-display="flex">
+            <button class="icon-btn" data-action="edit" title="Edit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            </button>
+            <button class="icon-btn danger" data-action="delete" title="Delete">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6h16Z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">${escapeHtml(p.title)}</h3>
+          ${p.note ? `<p class="card-note">${escapeHtml(p.note)}</p>` : ''}
+          <div class="card-foot">
+            <span class="price">${escapeHtml(p.price||'')}</span>
+            <a class="shop-btn" href="${p.link}" target="_blank" rel="noopener noreferrer sponsored">Shop now →</a>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    grid.querySelectorAll('.admin-only').forEach(el=>{
+      el.style.display = isAdmin ? (el.dataset.adminDisplay || '') : 'none';
+    });
+
+    grid.querySelectorAll('[data-action="edit"]').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        const id = e.target.closest('.card').dataset.id;
+        openModal(id);
+      });
+    });
+    grid.querySelectorAll('[data-action="delete"]').forEach(btn=>{
+      btn.addEventListener('click', async (e)=>{
+        const id = e.target.closest('.card').dataset.id;
+        if(confirm('Delete this pick? This action cannot be undone.')){
+          try{
+            await deleteDoc(doc(db, 'products', id));
+            showToast('Pick deleted');
+          }catch(err){
+            showToast('Could not delete — sign in as admin first.');
+          }
+        }
+      });
+    });
+  }
+
+  // ---------- Modal ----------
+  function openModal(id){
+    if(!isAdmin) return;
+    editingId = id || null;
+    pendingImage = null;
+    $('productForm').reset();
+    ['imageError','titleError','linkError'].forEach(id=>$(id).classList.remove('show'));
+    $('uploader').classList.remove('has-image');
+    $('uploaderContent').style.display = 'block';
+    const existingImg = $('uploader').querySelector('img');
+    if(existingImg) existingImg.remove();
+
+    if(editingId){
+      const p = products.find(x=>x.id===editingId);
+      $('modalTitle').textContent = 'Edit pick';
+      $('titleInput').value = p.title;
+      $('linkInput').value = p.link;
+      $('priceInput').value = p.price || '';
+      $('catInput').value = p.category || '';
+      $('noteInput').value = p.note || '';
+      pendingImage = p.image;
+      showImagePreview(p.image);
+    } else {
+      $('modalTitle').textContent = 'Add a pick';
+    }
+    overlay.classList.add('open');
+  }
+
+  function closeModal(){
+    overlay.classList.remove('open');
+    editingId = null;
+  }
+
+  function showImagePreview(dataUrl){
+    $('uploaderContent').style.display = 'none';
+    $('uploader').classList.add('has-image');
+    const img = document.createElement('img');
+    img.src = dataUrl;
+    $('uploader').appendChild(img);
+  }
+
+  function resizeImage(file, maxDim, quality){
+    return new Promise((resolve, reject)=>{
+      const reader = new FileReader();
+      reader.onload = (e)=>{
+        const img = new Image();
+        img.onload = ()=>{
+          let { width, height } = img;
+          if(width > height && width > maxDim){
+            height = Math.round(height * (maxDim/width));
+            width = maxDim;
+          } else if(height > maxDim){
+            width = Math.round(width * (maxDim/height));
+            height = maxDim;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width; canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0,0,width,height);
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  $('imageInput').addEventListener('change', async (e)=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    try{
+      const dataUrl = await resizeImage(file, 900, 0.82);
+      pendingImage = dataUrl;
+      showImagePreview(dataUrl);
+      $('imageError').classList.remove('show');
+    }catch(err){
+      showToast('Could not read that image — try another file.');
+    }
+  });
+
+  $('productForm').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    if(!isAdmin){ showToast('Sign in as admin first.'); return; }
+    const title = $('titleInput').value.trim();
+    const link = $('linkInput').value.trim();
+    let valid = true;
+
+    if(!pendingImage){ $('imageError').classList.add('show'); valid = false; }
+    else $('imageError').classList.remove('show');
+
+    if(!title){ $('titleError').classList.add('show'); valid = false; }
+    else $('titleError').classList.remove('show');
+
+    if(!/^https?:\/\/.+/.test(link)){ $('linkError').classList.add('show'); valid = false; }
+    else $('linkError').classList.remove('show');
+
+    if(!valid) return;
+
+    const data = {
+      title,
+      link,
+      price: $('priceInput').value.trim(),
+      category: $('catInput').value.trim(),
+      note: $('noteInput').value.trim(),
+      image: pendingImage
+    };
+
+    const saveBtn = $('saveBtn');
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Saving...';
+
+    try{
+      if(editingId){
+        await updateDoc(doc(db, 'products', editingId), data);
+        showToast('Pick updated');
+      } else {
+        await addDoc(collection(db, 'products'), { ...data, createdAt: serverTimestamp() });
+        showToast('Pick added');
+      }
+      closeModal();
+    }catch(err){
+      showToast('Could not save — sign in as admin first.');
+    }finally{
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'Save pick';
+    }
+  });
+
+  $('addBtn').addEventListener('click', ()=>openModal(null));
+  $('emptyAddBtn').addEventListener('click', ()=>openModal(null));
+  $('cancelBtn').addEventListener('click', closeModal);
+  overlay.addEventListener('click', (e)=>{ if(e.target===overlay) closeModal(); });
+  document.addEventListener('keydown', (e)=>{
+    if(e.key==='Escape'){
+      if(overlay.classList.contains('open')) closeModal();
+      if(loginOverlay.classList.contains('open')) loginOverlay.classList.remove('open');
+    }
+  });
+
+  // ---------- Header editable fields ----------
+  $('siteTitle').addEventListener('blur', saveMeta);
+  $('siteTagline').addEventListener('blur', saveMeta);
+  $('siteTitle').addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); e.target.blur(); } });
+
+  // ---------- Menu ----------
+  const menu = $('menu');
+  $('menuBtn').addEventListener('click', (e)=>{ e.stopPropagation(); menu.classList.toggle('open'); });
+  document.addEventListener('click', ()=> menu.classList.remove('open'));
+
+  $('exportBtn').addEventListener('click', ()=>{
+    const payload = { products, meta: { title: $('siteTitle').textContent, tagline: $('siteTagline').textContent } };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'affiliate-shop-backup.json';
+    a.click();
+    showToast('Backup downloaded');
+  });
+
+  $('importBtn').addEventListener('click', ()=> $('importFile').click());
+  $('importFile').addEventListener('change', (e)=>{
+    if(!isAdmin){ showToast('Sign in as admin first.'); return; }
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = async (ev)=>{
+      try{
+        const payload = JSON.parse(ev.target.result);
+        if(Array.isArray(payload.products)){
+          showToast('Importing...');
+          for(const p of payload.products){
+            const { id, ...rest } = p;
+            await addDoc(collection(db, 'products'), { ...rest, createdAt: serverTimestamp() });
+          }
+          if(payload.meta){
+            $('siteTitle').textContent = payload.meta.title || $('siteTitle').textContent;
+            $('siteTagline').textContent = payload.meta.tagline || $('siteTagline').textContent;
+            await saveMeta();
+          }
+          showToast('Backup imported');
+        } else {
+          showToast('That file does not look like a valid backup.');
+        }
+      }catch(err){
+        showToast('Could not read that backup file.');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  $('clearBtn').addEventListener('click', async ()=>{
+    if(!isAdmin) return;
+    if(confirm('Delete ALL products? This cannot be undone.')){
+      try{
+        await Promise.all(products.map(p => deleteDoc(doc(db, 'products', p.id))));
+        showToast('All products deleted');
+      }catch(err){
+        showToast('Could not delete all — sign in as admin first.');
+      }
+    }
+  });
+
+  // ---------- Init ----------
+  loadMeta();
+  applyAdminUI();
+})();
+</script>
+
+</body>
+</html>
