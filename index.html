@@ -21,10 +21,8 @@
     --shadow: 0 1px 2px rgba(32,35,31,0.06);
     --shadow-lift: 0 18px 30px -14px rgba(32,35,31,0.35);
   }
-
   *{ box-sizing: border-box; }
   html{ scroll-behavior: smooth; }
-
   body{
     margin:0;
     background:
@@ -34,24 +32,18 @@
     font-family: 'Inter', sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-
   ::selection{ background: var(--mustard); color: var(--ink); }
-
   a{ color:inherit; }
-
   .wrap{
     max-width: 1140px;
     margin: 0 auto;
     padding: 0 28px;
   }
-
   /* ---------- Header ---------- */
-
   header{
     padding: 48px 0 28px;
     border-bottom: 1px solid var(--line);
   }
-
   .header-top{
     display:flex;
     justify-content: space-between;
@@ -59,7 +51,6 @@
     gap: 24px;
     flex-wrap: wrap;
   }
-
   .eyebrow{
     font-family:'JetBrains Mono', monospace;
     font-size: 12px;
@@ -71,9 +62,7 @@
     gap:8px;
     margin-bottom: 14px;
   }
-
   .eyebrow svg{ width:14px; height:14px; }
-
   h1.site-title{
     font-family:'Fraunces', serif;
     font-style: italic;
@@ -84,12 +73,10 @@
     outline: none;
     max-width: 14ch;
   }
-
   .site-title:focus, .site-tagline:focus{
     background: rgba(224,169,62,0.16);
     border-radius: 4px;
   }
-
   .site-tagline{
     font-size: 16px;
     color: var(--ink-soft);
@@ -98,7 +85,6 @@
     outline:none;
     line-height:1.5;
   }
-
   .editable-hint{
     font-size: 11px;
     color: var(--ink-soft);
@@ -106,9 +92,7 @@
     margin-top: 6px;
     font-family:'JetBrains Mono', monospace;
   }
-
   .admin-only{ display:none; }
-
   .admin-pill{
     font-family:'JetBrains Mono', monospace;
     font-size: 11px;
@@ -119,15 +103,12 @@
     color: var(--ink-soft);
   }
   .admin-pill:hover{ border-color: var(--ink); color: var(--ink); }
-
   .header-actions{
     display:flex;
     gap:10px;
     align-items:flex-start;
   }
-
   button{ font-family:'Inter', sans-serif; cursor:pointer; }
-
   .btn{
     border:none;
     border-radius: 999px;
@@ -140,21 +121,18 @@
     transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
   }
   .btn:active{ transform: translateY(1px); }
-
   .btn-primary{
     background: var(--forest);
     color: #fff;
     box-shadow: var(--shadow);
   }
   .btn-primary:hover{ background: var(--forest-dark); box-shadow: var(--shadow-lift); }
-
   .btn-ghost{
     background: transparent;
     color: var(--ink);
     border: 1px solid var(--line);
   }
   .btn-ghost:hover{ border-color: var(--ink); }
-
   .menu-wrap{ position:relative; }
   .menu{
     position:absolute;
@@ -182,9 +160,7 @@
   .menu button:hover{ background: var(--paper); }
   .menu button.danger{ color: var(--berry); }
   .menu hr{ border:none; border-top:1px solid var(--line); margin:6px 0; }
-
   /* ---------- Filters ---------- */
-
   .filters{
     display:flex;
     gap:8px;
@@ -207,9 +183,7 @@
     color: #fff;
   }
   .chip:hover:not(.active){ border-color: var(--ink); color: var(--ink); }
-
   /* ---------- Tip banner ---------- */
-
   .tip{
     margin-top: 22px;
     background: rgba(44,74,59,0.06);
@@ -224,16 +198,13 @@
     line-height:1.5;
   }
   .tip strong{ color: var(--forest); }
-
   /* ---------- Grid ---------- */
-
   .grid{
     display:grid;
     grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
     gap: 36px 26px;
     padding: 44px 0 80px;
   }
-
   .card{
     position:relative;
     margin-top: 22px;
@@ -249,17 +220,14 @@
   .card:nth-child(3n+1){ --rot: -1.4deg; }
   .card:nth-child(3n+2){ --rot: 0.9deg; }
   .card:nth-child(3n+3){ --rot: -0.5deg; }
-
   @keyframes cardIn{
     to{ opacity:1; transform: translateY(0) rotate(var(--rot)); }
   }
-
   .card:hover{
     transform: rotate(0deg) translateY(-6px);
     box-shadow: var(--shadow-lift);
     z-index: 5;
   }
-
   .pin{
     position:absolute;
     top: -22px; left: 50%;
@@ -287,7 +255,6 @@
     border: 1px solid var(--line);
     z-index:2;
   }
-
   .card-media{
     position:relative;
     aspect-ratio: 1 / 1;
@@ -300,7 +267,6 @@
     object-fit: cover;
     display:block;
   }
-
   .card-cat{
     position:absolute;
     top:10px; left:10px;
@@ -313,7 +279,6 @@
     border-radius: 999px;
     color: var(--forest-dark);
   }
-
   .card-tools{
     position:absolute;
     top:8px; right:8px;
@@ -333,11 +298,9 @@
   }
   .icon-btn svg{ width:14px; height:14px; }
   .icon-btn.danger svg{ stroke: var(--berry); }
-
   .card-body{
     padding: 16px 16px 18px;
   }
-
   .card-title{
     font-family:'Fraunces', serif;
     font-weight: 600;
@@ -345,7 +308,6 @@
     line-height:1.25;
     margin: 0 0 6px;
   }
-
   .card-note{
     font-size: 13px;
     color: var(--ink-soft);
@@ -356,14 +318,12 @@
     -webkit-box-orient: vertical;
     overflow:hidden;
   }
-
   .card-foot{
     display:flex;
     align-items:center;
     justify-content: space-between;
     gap: 10px;
   }
-
   .price{
     font-family:'JetBrains Mono', monospace;
     font-size: 14px;
@@ -371,7 +331,6 @@
     font-weight:500;
   }
   .price:empty::before{ content:''; }
-
   .shop-btn{
     background: var(--mustard);
     color: var(--forest-dark);
@@ -387,9 +346,7 @@
     white-space:nowrap;
   }
   .shop-btn:hover{ background: var(--mustard-dark); transform: translateX(2px); }
-
   /* ---------- Empty state ---------- */
-
   .empty{
     padding: 70px 20px;
     text-align:center;
@@ -410,9 +367,7 @@
     font-size: 14px;
     margin: 0 0 22px;
   }
-
   /* ---------- Modal ---------- */
-
   .overlay{
     position:fixed; inset:0;
     background: rgba(20,22,18,0.45);
@@ -425,7 +380,6 @@
     backdrop-filter: blur(2px);
   }
   .overlay.open{ display:flex; }
-
   .modal{
     background: var(--paper-card);
     border-radius: 20px;
@@ -439,7 +393,6 @@
     from{ opacity:0; transform: translateY(16px) scale(.98); }
     to{ opacity:1; transform: translateY(0) scale(1); }
   }
-
   .modal h3{
     font-family:'Fraunces', serif;
     font-style:italic;
@@ -447,7 +400,6 @@
     font-size: 24px;
     margin: 0 0 20px;
   }
-
   .field{ margin-bottom: 16px; }
   .field label{
     display:block;
@@ -460,6 +412,8 @@
   }
   .field input[type=text],
   .field input[type=url],
+  .field input[type=email],
+  .field input[type=password],
   .field textarea{
     width:100%;
     border: 1px solid var(--line);
@@ -477,7 +431,6 @@
   }
   .field-row{ display:flex; gap:12px; }
   .field-row .field{ flex:1; }
-
   .uploader{
     border: 1.5px dashed var(--line);
     border-radius: 14px;
@@ -493,23 +446,19 @@
   .uploader p{ margin:0; font-size:13px; color: var(--ink-soft); }
   .uploader.has-image{ padding:0; overflow:hidden; }
   .uploader.has-image img{ width:100%; max-height:220px; object-fit:cover; display:block; }
-
   .modal-actions{
     display:flex;
     justify-content:flex-end;
     gap:10px;
     margin-top: 22px;
   }
-
   .error-msg{
     font-size:12px; color: var(--berry);
     margin-top:6px;
     display:none;
   }
   .error-msg.show{ display:block; }
-
   /* ---------- Toast ---------- */
-
   .toast{
     position:fixed;
     bottom: 26px; left:50%;
@@ -526,7 +475,270 @@
     display:flex; align-items:center; gap:8px;
   }
   .toast.show{ opacity:1; transform: translateX(-50%) translateY(0); }
-
+  /* ---------- Bulk Import ---------- */
+  .modal-wide{
+    max-width: 720px;
+  }
+  .bulk-steps{
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .bulk-step{
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    cursor: pointer;
+    transition: all .15s ease;
+    text-decoration: none;
+  }
+  .bulk-step:hover{
+    border-color: var(--forest);
+    background: rgba(44,74,59,0.04);
+  }
+  .bulk-step-num{
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--forest);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .bulk-step-text{
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .bulk-step-text strong{
+    display: block;
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+  .bulk-step-text span{
+    color: var(--ink-soft);
+    font-size: 11px;
+  }
+  .bulk-upload-zone{
+    border: 2px dashed var(--line);
+    border-radius: 14px;
+    padding: 32px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all .2s ease;
+    position: relative;
+    margin-bottom: 20px;
+  }
+  .bulk-upload-zone:hover{
+    border-color: var(--forest);
+    background: rgba(44,74,59,0.04);
+  }
+  .bulk-upload-zone.dragover{
+    border-color: var(--forest);
+    background: rgba(44,74,59,0.08);
+    transform: scale(1.01);
+  }
+  .bulk-upload-zone.has-file{
+    border-style: solid;
+    border-color: var(--forest);
+    background: rgba(44,74,59,0.04);
+    padding: 16px 20px;
+  }
+  .bulk-upload-zone input{
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .bulk-upload-zone svg{
+    width: 32px; height: 32px;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+  }
+  .bulk-upload-zone p{
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .bulk-upload-zone .file-name{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--forest-dark);
+  }
+  .bulk-upload-zone .file-name svg{
+    width: 20px; height: 20px;
+    margin-bottom: 0;
+    color: var(--forest);
+  }
+  .bulk-preview{
+    margin-bottom: 20px;
+  }
+  .bulk-preview-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .bulk-preview-header h4{
+    margin: 0;
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .bulk-preview-header .count{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    background: var(--paper);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+  }
+  .bulk-table-wrap{
+    max-height: 320px;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(32,35,31,0.2) transparent;
+  }
+  .bulk-table-wrap::-webkit-scrollbar{ width: 6px; }
+  .bulk-table-wrap::-webkit-scrollbar-thumb{
+    background: rgba(32,35,31,0.2);
+    border-radius: 3px;
+  }
+  .bulk-table{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .bulk-table thead{
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .bulk-table th{
+    background: var(--ink);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 10px 12px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .bulk-table th:first-child{ border-radius: 11px 0 0 0; }
+  .bulk-table th:last-child{ border-radius: 0 11px 0 0; }
+  .bulk-table td{
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .bulk-table tr:last-child td{
+    border-bottom: none;
+  }
+  .bulk-table tr:hover td{
+    background: rgba(44,74,59,0.03);
+  }
+  .bulk-table .row-num{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    width: 36px;
+    text-align: center;
+  }
+  .bulk-table .img-preview{
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .bulk-table .img-missing{
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    border: 1px dashed var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-soft);
+    font-size: 10px;
+    background: var(--paper);
+  }
+  .bulk-table .cell-link{
+    color: var(--forest);
+    text-decoration: none;
+    font-size: 12px;
+  }
+  .bulk-table .cell-link:hover{
+    text-decoration: underline;
+  }
+  .bulk-row-error{
+    background: rgba(162,62,72,0.06) !important;
+  }
+  .bulk-row-error td{
+    color: var(--berry);
+  }
+  .bulk-summary{
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: rgba(44,74,59,0.06);
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--forest-dark);
+  }
+  .bulk-summary svg{
+    width: 18px; height: 18px;
+    flex-shrink: 0;
+  }
+  .bulk-summary.has-errors{
+    background: rgba(162,62,72,0.08);
+    color: var(--berry);
+  }
+  .bulk-progress{
+    margin-bottom: 16px;
+  }
+  .bulk-progress-bar{
+    height: 6px;
+    border-radius: 3px;
+    background: var(--line);
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .bulk-progress-fill{
+    height: 100%;
+    border-radius: 3px;
+    background: var(--forest);
+    transition: width .3s ease;
+    width: 0%;
+  }
+  .bulk-progress-text{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    text-align: center;
+  }
   footer{
     text-align:center;
     padding: 30px 0 50px;
@@ -535,16 +747,16 @@
     color: var(--ink-soft);
     opacity:0.6;
   }
-
   @media (max-width: 560px){
     .header-top{ flex-direction:column; }
-    .header-actions{ width:100%; }
+    .header-actions{ width:100%; flex-wrap: wrap; }
     .header-actions .btn-primary{ flex:1; justify-content:center; }
+    .bulk-steps{ flex-direction: column; }
+    .modal-wide{ max-width: 95vw; }
   }
 </style>
 </head>
 <body>
-
 <div class="wrap">
   <header>
     <div class="header-top">
@@ -569,32 +781,31 @@
             <button class="danger" id="clearBtn">Delete all products</button>
           </div>
         </div>
+        <button class="btn btn-ghost admin-only" data-admin-display="inline-flex" id="bulkImportBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h2M8 17h2M14 13h2M14 17h2"/></svg>
+          Bulk Import
+        </button>
         <button class="btn btn-primary admin-only" data-admin-display="inline-flex" id="addBtn">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
           Add a pick
         </button>
       </div>
     </div>
-
     <div class="filters" id="filters" style="display:none;"></div>
   </header>
-
   <div class="tip admin-only" data-admin-display="flex" id="tipBanner">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
     <span><strong>Admin view —</strong> only you can see these editing controls. Visitors will see your products but can't add, edit, or delete anything. Add a short note on your site somewhere disclosing that it contains affiliate links (most countries require this).</span>
   </div>
-
   <div id="emptyState" class="empty" style="display:none;">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24L4 3a1 1 0 0 0-1 1l.24 5.59a2 2 0 0 0 .59 1.41l9.58 9.59a2 2 0 0 0 2.83 0l4.35-4.35a2 2 0 0 0 0-2.83Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
     <h2>No picks yet</h2>
     <p id="emptyStateMsg">Check back soon — new picks are on the way.</p>
     <button class="btn btn-primary admin-only" data-admin-display="inline-flex" id="emptyAddBtn">+ Add your first pick</button>
   </div>
-
   <div class="grid" id="grid"></div>
 </div>
-
-<!-- Modal -->
+<!-- Single Product Modal -->
 <div class="overlay" id="overlay">
   <div class="modal">
     <h3 id="modalTitle">Add a pick</h3>
@@ -610,19 +821,16 @@
         </div>
         <div class="error-msg" id="imageError">Please add a product photo.</div>
       </div>
-
       <div class="field">
         <label>Product name</label>
         <input type="text" id="titleInput" placeholder="e.g. Ceramic pour-over coffee dripper">
         <div class="error-msg" id="titleError">Please add a product name.</div>
       </div>
-
       <div class="field">
         <label>Affiliate link</label>
         <input type="url" id="linkInput" placeholder="https://...">
         <div class="error-msg" id="linkError">Please add a valid link (starting with http).</div>
       </div>
-
       <div class="field-row">
         <div class="field">
           <label>Price <span style="opacity:.5;">(optional)</span></label>
@@ -633,12 +841,10 @@
           <input type="text" id="catInput" placeholder="Kitchen">
         </div>
       </div>
-
       <div class="field">
         <label>Short note <span style="opacity:.5;">(optional)</span></label>
         <textarea id="noteInput" rows="2" placeholder="Why you recommend it..."></textarea>
       </div>
-
       <div class="modal-actions">
         <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button>
         <button type="submit" class="btn btn-primary" id="saveBtn">Save pick</button>
@@ -646,7 +852,77 @@
     </form>
   </div>
 </div>
-
+<!-- Bulk Import Modal -->
+<div class="overlay" id="bulkOverlay">
+  <div class="modal modal-wide">
+    <h3>Bulk Import from Excel</h3>
+    <div class="bulk-steps">
+      <a class="bulk-step" id="downloadTemplateBtn" href="javascript:void(0)">
+        <div class="bulk-step-num">1</div>
+        <div class="bulk-step-text">
+          <strong>Download template</strong>
+          <span>Get the .xlsx with correct columns</span>
+        </div>
+      </a>
+      <div class="bulk-step" style="cursor:default;">
+        <div class="bulk-step-num">2</div>
+        <div class="bulk-step-text">
+          <strong>Fill in your products</strong>
+          <span>Name, image URL, price, category, link</span>
+        </div>
+      </div>
+      <div class="bulk-step" style="cursor:default;">
+        <div class="bulk-step-num">3</div>
+        <div class="bulk-step-text">
+          <strong>Upload &amp; import</strong>
+          <span>Preview, then import all at once</span>
+        </div>
+      </div>
+    </div>
+    <div class="bulk-upload-zone" id="bulkUploadZone">
+      <input type="file" id="bulkFileInput" accept=".xlsx,.xls,.csv">
+      <div id="bulkUploadContent">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9 15l3-3 3 3"/></svg>
+        <p>Drop your Excel file here or <strong>click to browse</strong><br><span style="font-size:11px;opacity:.6;">Supports .xlsx, .xls, and .csv files</span></p>
+      </div>
+    </div>
+    <div class="bulk-preview" id="bulkPreview" style="display:none;">
+      <div class="bulk-preview-header">
+        <h4>Preview</h4>
+        <span class="count" id="bulkCount">0 products</span>
+      </div>
+      <div class="bulk-summary" id="bulkSummary" style="display:none;"></div>
+      <div class="bulk-table-wrap">
+        <table class="bulk-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Image</th>
+              <th>Product Name</th>
+              <th>Price</th>
+              <th>Category</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody id="bulkTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="bulk-progress" id="bulkProgress" style="display:none;">
+      <div class="bulk-progress-bar">
+        <div class="bulk-progress-fill" id="bulkProgressFill"></div>
+      </div>
+      <div class="bulk-progress-text" id="bulkProgressText">Importing...</div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="bulkCancelBtn">Cancel</button>
+      <button type="button" class="btn btn-primary" id="bulkImportSubmitBtn" disabled>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+        Import All
+      </button>
+    </div>
+  </div>
+</div>
 <!-- Admin sign-in modal -->
 <div class="overlay" id="loginOverlay">
   <div class="modal" style="max-width:360px;">
@@ -668,46 +944,11 @@
     </form>
   </div>
 </div>
-
 <div class="toast" id="toast"></div>
-
 <footer>products are stored in a shared database — visitors see the same picks, only the signed-in admin can edit</footer>
-
+<!-- SheetJS for Excel parsing -->
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script type="module">
-/* =========================================================================
-   SETUP — connect this site to a free Firebase database (one-time, ~10 min)
-
-   1. Go to https://console.firebase.google.com -> "Add project" (free, no
-      credit card needed) -> give it any name -> finish creation.
-   2. In the left menu: Build -> Firestore Database -> "Create database" ->
-      choose a location -> start in PRODUCTION mode.
-   3. Open the "Rules" tab of Firestore and replace the contents with:
-
-        rules_version = '2';
-        service cloud.firestore {
-          match /databases/{database}/documents {
-            match /products/{productId} {
-              allow read: if true;
-              allow write: if request.auth != null;
-            }
-            match /meta/{docId} {
-              allow read: if true;
-              allow write: if request.auth != null;
-            }
-          }
-        }
-
-      then click "Publish".
-   4. In the left menu: Build -> Authentication -> "Get started" -> enable
-      the "Email/Password" sign-in method.
-   5. Still in Authentication, open the "Users" tab -> "Add user" -> enter
-      the email + password YOU will use to log in as admin. Don't share
-      this login — anyone signed in can edit the site.
-   6. Click the gear icon (top left) -> "Project settings" -> scroll to
-      "Your apps" -> click the </> (web) icon -> register the app (any
-      nickname) -> copy the firebaseConfig object shown and paste it
-      below, replacing the placeholder values.
-   ========================================================================= */
 const firebaseConfig = {
   apiKey: "AIzaSyDA0UVo3TvnhR-waEIdL_ZOfi66XJrmj6Q",
   authDomain: "shop-eb170.firebaseapp.com",
@@ -716,8 +957,6 @@ const firebaseConfig = {
   messagingSenderId: "203424906030",
   appId: "1:203424906030:web:d1bfb2873e7c13de2518bf"
 };
-/* ========================================================================= */
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import {
   getFirestore, collection, doc, addDoc, updateDoc, deleteDoc,
@@ -726,9 +965,7 @@ import {
 import {
   getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-
 const isConfigured = firebaseConfig.apiKey !== "YOUR_API_KEY";
-
 if(!isConfigured){
   document.body.innerHTML = `
     <div style="max-width:560px;margin:80px auto;padding:32px;font-family:'Inter',sans-serif;background:#FBFAF5;border:1px solid rgba(32,35,31,0.14);border-radius:16px;">
@@ -737,24 +974,22 @@ if(!isConfigured){
     </div>`;
   throw new Error('Firebase not configured yet — see setup instructions in the file.');
 }
-
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
-
 (function(){
   let products = [];
   let editingId = null;
   let activeFilter = 'All';
   let isAdmin = false;
   let pendingImage = null;
-
+  let bulkProducts = [];
   const $ = (id) => document.getElementById(id);
   const grid = $('grid');
   const overlay = $('overlay');
+  const bulkOverlay = $('bulkOverlay');
   const loginOverlay = $('loginOverlay');
   const toastEl = $('toast');
-
   // ---------- Toast ----------
   let toastTimer;
   function showToast(msg){
@@ -763,13 +998,11 @@ const auth = getAuth(app);
     clearTimeout(toastTimer);
     toastTimer = setTimeout(()=> toastEl.classList.remove('show'), 2600);
   }
-
   function escapeHtml(str){
     const d = document.createElement('div');
     d.textContent = str || '';
     return d.innerHTML;
   }
-
   // ---------- Admin state ----------
   function applyAdminUI(){
     document.querySelectorAll('.admin-only').forEach(el=>{
@@ -780,12 +1013,10 @@ const auth = getAuth(app);
     $('adminToggleBtn').textContent = isAdmin ? 'Sign out (admin)' : 'Admin sign in';
     render();
   }
-
   onAuthStateChanged(auth, (user)=>{
     isAdmin = !!user;
     applyAdminUI();
   });
-
   $('adminToggleBtn').addEventListener('click', ()=>{
     if(isAdmin){
       signOut(auth);
@@ -794,10 +1025,8 @@ const auth = getAuth(app);
       loginOverlay.classList.add('open');
     }
   });
-
   $('loginCancelBtn').addEventListener('click', ()=> loginOverlay.classList.remove('open'));
   loginOverlay.addEventListener('click', (e)=>{ if(e.target===loginOverlay) loginOverlay.classList.remove('open'); });
-
   $('loginForm').addEventListener('submit', async (e)=>{
     e.preventDefault();
     $('loginError').classList.remove('show');
@@ -814,10 +1043,8 @@ const auth = getAuth(app);
       btn.disabled = false;
     }
   });
-
   // ---------- Data: site meta (title/tagline) ----------
   const metaRef = doc(db, 'meta', 'site');
-
   async function loadMeta(){
     try{
       const snap = await getDoc(metaRef);
@@ -828,7 +1055,6 @@ const auth = getAuth(app);
       }
     }catch(e){ /* fine on first run, before any admin write */ }
   }
-
   async function saveMeta(){
     if(!isAdmin) return;
     try{
@@ -840,7 +1066,6 @@ const auth = getAuth(app);
       showToast('Could not save — sign in as admin first.');
     }
   }
-
   // ---------- Data: products (live, shared with every visitor) ----------
   const productsQuery = query(collection(db, 'products'), orderBy('createdAt', 'desc'));
   onSnapshot(productsQuery, (snapshot)=>{
@@ -849,7 +1074,6 @@ const auth = getAuth(app);
   }, (err)=>{
     showToast('Could not load products — double-check your Firestore rules.');
   });
-
   // ---------- Render ----------
   function render(){
     const categories = ['All', ...new Set(products.map(p=>p.category).filter(Boolean))];
@@ -866,15 +1090,12 @@ const auth = getAuth(app);
       filterWrap.style.display = 'none';
       activeFilter = 'All';
     }
-
     const visible = products.filter(p => activeFilter==='All' || p.category===activeFilter);
-
     $('emptyState').style.display = products.length ? 'none' : 'block';
     $('emptyStateMsg').textContent = isAdmin
       ? 'Add your first product — a photo and a link is all you need.'
       : 'Check back soon — new picks are on the way.';
     grid.style.display = products.length ? 'grid' : 'none';
-
     grid.innerHTML = visible.map(p => `
       <div class="card" data-id="${p.id}">
         <div class="pin"></div>
@@ -902,11 +1123,9 @@ const auth = getAuth(app);
         </div>
       </div>
     `).join('');
-
     grid.querySelectorAll('.admin-only').forEach(el=>{
       el.style.display = isAdmin ? (el.dataset.adminDisplay || '') : 'none';
     });
-
     grid.querySelectorAll('[data-action="edit"]').forEach(btn=>{
       btn.addEventListener('click', (e)=>{
         const id = e.target.closest('.card').dataset.id;
@@ -927,8 +1146,7 @@ const auth = getAuth(app);
       });
     });
   }
-
-  // ---------- Modal ----------
+  // ---------- Single Product Modal ----------
   function openModal(id){
     if(!isAdmin) return;
     editingId = id || null;
@@ -939,7 +1157,6 @@ const auth = getAuth(app);
     $('uploaderContent').style.display = 'block';
     const existingImg = $('uploader').querySelector('img');
     if(existingImg) existingImg.remove();
-
     if(editingId){
       const p = products.find(x=>x.id===editingId);
       $('modalTitle').textContent = 'Edit pick';
@@ -955,12 +1172,10 @@ const auth = getAuth(app);
     }
     overlay.classList.add('open');
   }
-
   function closeModal(){
     overlay.classList.remove('open');
     editingId = null;
   }
-
   function showImagePreview(dataUrl){
     $('uploaderContent').style.display = 'none';
     $('uploader').classList.add('has-image');
@@ -968,7 +1183,6 @@ const auth = getAuth(app);
     img.src = dataUrl;
     $('uploader').appendChild(img);
   }
-
   function resizeImage(file, maxDim, quality){
     return new Promise((resolve, reject)=>{
       const reader = new FileReader();
@@ -998,7 +1212,6 @@ const auth = getAuth(app);
       reader.readAsDataURL(file);
     });
   }
-
   $('imageInput').addEventListener('change', async (e)=>{
     const file = e.target.files[0];
     if(!file) return;
@@ -1011,25 +1224,19 @@ const auth = getAuth(app);
       showToast('Could not read that image — try another file.');
     }
   });
-
   $('productForm').addEventListener('submit', async (e)=>{
     e.preventDefault();
     if(!isAdmin){ showToast('Sign in as admin first.'); return; }
     const title = $('titleInput').value.trim();
     const link = $('linkInput').value.trim();
     let valid = true;
-
     if(!pendingImage){ $('imageError').classList.add('show'); valid = false; }
     else $('imageError').classList.remove('show');
-
     if(!title){ $('titleError').classList.add('show'); valid = false; }
     else $('titleError').classList.remove('show');
-
     if(!/^https?:\/\/.+/.test(link)){ $('linkError').classList.add('show'); valid = false; }
     else $('linkError').classList.remove('show');
-
     if(!valid) return;
-
     const data = {
       title,
       link,
@@ -1038,11 +1245,9 @@ const auth = getAuth(app);
       note: $('noteInput').value.trim(),
       image: pendingImage
     };
-
     const saveBtn = $('saveBtn');
     saveBtn.disabled = true;
     saveBtn.textContent = 'Saving...';
-
     try{
       if(editingId){
         await updateDoc(doc(db, 'products', editingId), data);
@@ -1059,28 +1264,267 @@ const auth = getAuth(app);
       saveBtn.textContent = 'Save pick';
     }
   });
-
   $('addBtn').addEventListener('click', ()=>openModal(null));
   $('emptyAddBtn').addEventListener('click', ()=>openModal(null));
   $('cancelBtn').addEventListener('click', closeModal);
   overlay.addEventListener('click', (e)=>{ if(e.target===overlay) closeModal(); });
+  // ========================================================
+  //  BULK IMPORT FROM EXCEL
+  // ========================================================
+  function openBulkModal(){
+    if(!isAdmin) return;
+    bulkProducts = [];
+    $('bulkPreview').style.display = 'none';
+    $('bulkProgress').style.display = 'none';
+    $('bulkImportSubmitBtn').disabled = true;
+    $('bulkUploadZone').classList.remove('has-file');
+    $('bulkUploadContent').innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9 15l3-3 3 3"/></svg>
+      <p>Drop your Excel file here or <strong>click to browse</strong><br><span style="font-size:11px;opacity:.6;">Supports .xlsx, .xls, and .csv files</span></p>
+    `;
+    $('bulkFileInput').value = '';
+    $('bulkSummary').style.display = 'none';
+    bulkOverlay.classList.add('open');
+  }
+  function closeBulkModal(){
+    bulkOverlay.classList.remove('open');
+    bulkProducts = [];
+  }
+  $('bulkImportBtn').addEventListener('click', openBulkModal);
+  $('bulkCancelBtn').addEventListener('click', closeBulkModal);
+  bulkOverlay.addEventListener('click', (e)=>{ if(e.target===bulkOverlay) closeBulkModal(); });
+  // --- Download Excel Template ---
+  $('downloadTemplateBtn').addEventListener('click', (e)=>{
+    e.preventDefault();
+    if(typeof XLSX === 'undefined'){
+      showToast('Excel library is still loading — please try again.');
+      return;
+    }
+    const templateData = [
+      { 'Product Name': 'Example: Ceramic Coffee Dripper', 'Image URL': 'https://example.com/image.jpg', 'Price': '$24', 'Category': 'Kitchen', 'Affiliate Link': 'https://example.com/product', 'Note': 'Great for pour-over coffee lovers' },
+      { 'Product Name': 'Example: Wooden Desk Organizer', 'Image URL': 'https://example.com/image2.jpg', 'Price': '$35', 'Category': 'Office', 'Affiliate Link': 'https://example.com/product2', 'Note': 'Keeps my workspace clean' },
+    ];
+    const ws = XLSX.utils.json_to_sheet(templateData);
+    // Set column widths
+    ws['!cols'] = [
+      { wch: 32 }, // Product Name
+      { wch: 40 }, // Image URL
+      { wch: 10 }, // Price
+      { wch: 14 }, // Category
+      { wch: 40 }, // Affiliate Link
+      { wch: 36 }, // Note
+    ];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Products');
+    XLSX.writeFile(wb, 'product-import-template.xlsx');
+    showToast('Template downloaded — fill it in and upload!');
+  });
+  // --- Drag & Drop ---
+  const dropZone = $('bulkUploadZone');
+  dropZone.addEventListener('dragover', (e)=>{ e.preventDefault(); dropZone.classList.add('dragover'); });
+  dropZone.addEventListener('dragleave', ()=> dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', (e)=>{
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if(file) processExcelFile(file);
+  });
+  $('bulkFileInput').addEventListener('change', (e)=>{
+    const file = e.target.files[0];
+    if(file) processExcelFile(file);
+  });
+  // --- Column name normalization ---
+  function normalizeColName(name){
+    const n = (name || '').toString().toLowerCase().trim()
+      .replace(/[^a-z0-9]/g, '');
+    if(['productname','name','title','product'].includes(n)) return 'title';
+    if(['imageurl','image','img','photo','picture','imagelink','productimage'].includes(n)) return 'image';
+    if(['price','cost','amount','mrp'].includes(n)) return 'price';
+    if(['category','cat','type','group','categori'].includes(n)) return 'category';
+    if(['affiliatelink','link','url','productlink','affiliateurl','shoplink','buylink'].includes(n)) return 'link';
+    if(['note','notes','description','shortnote','desc','comment'].includes(n)) return 'note';
+    return null;
+  }
+  // --- Process Excel File ---
+  function processExcelFile(file){
+    if(typeof XLSX === 'undefined'){
+      showToast('Excel library is still loading — please try again.');
+      return;
+    }
+    const validExts = ['.xlsx', '.xls', '.csv'];
+    const ext = '.' + file.name.split('.').pop().toLowerCase();
+    if(!validExts.includes(ext)){
+      showToast('Please upload a .xlsx, .xls, or .csv file.');
+      return;
+    }
+    // Show file name in upload zone
+    $('bulkUploadZone').classList.add('has-file');
+    $('bulkUploadContent').innerHTML = `
+      <div class="file-name" style="padding:16px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+        <div>
+          <div>${escapeHtml(file.name)}</div>
+          <div style="font-size:11px;color:var(--ink-soft);opacity:.7;margin-top:2px;">${(file.size / 1024).toFixed(1)} KB</div>
+        </div>
+      </div>
+    `;
+    const reader = new FileReader();
+    reader.onload = (e)=>{
+      try{
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: 'array' });
+        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+        const rawRows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+        if(!rawRows.length){
+          showToast('The file appears to be empty.');
+          return;
+        }
+        // Map columns
+        const colMap = {};
+        const headers = Object.keys(rawRows[0]);
+        for(const h of headers){
+          const mapped = normalizeColName(h);
+          if(mapped) colMap[h] = mapped;
+        }
+        // Parse rows
+        bulkProducts = rawRows.map((row, i)=>{
+          const item = { _row: i + 2 }; // +2 because row 1 is header
+          for(const [orig, mapped] of Object.entries(colMap)){
+            item[mapped] = (row[orig] || '').toString().trim();
+          }
+          // Validate
+          item._errors = [];
+          if(!item.title) item._errors.push('Missing product name');
+          if(!item.link || !/^https?:\/\/.+/.test(item.link)) item._errors.push('Missing or invalid link');
+          return item;
+        }).filter(item => {
+          // Skip completely empty rows
+          return item.title || item.image || item.link;
+        });
+        if(!bulkProducts.length){
+          showToast('No valid products found. Check that column names match the template.');
+          return;
+        }
+        renderBulkPreview();
+      }catch(err){
+        console.error(err);
+        showToast('Could not read that file — make sure it\'s a valid Excel file.');
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  }
+  // --- Render Bulk Preview ---
+  function renderBulkPreview(){
+    const tbody = $('bulkTableBody');
+    const errorCount = bulkProducts.filter(p => p._errors.length > 0).length;
+    const validCount = bulkProducts.length - errorCount;
+    $('bulkCount').textContent = `${bulkProducts.length} product${bulkProducts.length !== 1 ? 's' : ''}`;
+    // Summary
+    const summary = $('bulkSummary');
+    if(errorCount > 0){
+      summary.className = 'bulk-summary has-errors';
+      summary.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+        <span><strong>${errorCount} row${errorCount !== 1 ? 's' : ''}</strong> ${errorCount !== 1 ? 'have' : 'has'} issues (highlighted red). ${validCount > 0 ? `The other ${validCount} will be imported.` : 'Fix them in your Excel file and re-upload.'}</span>
+      `;
+      summary.style.display = 'flex';
+    } else {
+      summary.className = 'bulk-summary';
+      summary.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+        <span><strong>All ${validCount} product${validCount !== 1 ? 's' : ''}</strong> look good and are ready to import!</span>
+      `;
+      summary.style.display = 'flex';
+    }
+    // Table
+    tbody.innerHTML = bulkProducts.map((p, i) => `
+      <tr class="${p._errors.length ? 'bulk-row-error' : ''}">
+        <td class="row-num">${p._row}</td>
+        <td>
+          ${p.image
+            ? `<img class="img-preview" src="${escapeHtml(p.image)}" alt="" onerror="this.outerHTML='<div class=\\'img-missing\\'>ERR</div>'">`
+            : `<div class="img-missing">—</div>`
+          }
+        </td>
+        <td title="${escapeHtml(p.title || '—')}">${escapeHtml(p.title || '—')}</td>
+        <td>${escapeHtml(p.price || '—')}</td>
+        <td>${escapeHtml(p.category || '—')}</td>
+        <td>
+          ${p.link
+            ? `<a class="cell-link" href="${escapeHtml(p.link)}" target="_blank" title="${escapeHtml(p.link)}">🔗 Link</a>`
+            : '<span style="color:var(--berry);">missing</span>'
+          }
+        </td>
+      </tr>
+    `).join('');
+    $('bulkPreview').style.display = 'block';
+    $('bulkImportSubmitBtn').disabled = validCount === 0;
+    $('bulkImportSubmitBtn').innerHTML = `
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+      Import ${validCount} product${validCount !== 1 ? 's' : ''}
+    `;
+  }
+  // --- Import All Products ---
+  $('bulkImportSubmitBtn').addEventListener('click', async ()=>{
+    if(!isAdmin){ showToast('Sign in as admin first.'); return; }
+    const validProducts = bulkProducts.filter(p => p._errors.length === 0);
+    if(!validProducts.length) return;
+    const submitBtn = $('bulkImportSubmitBtn');
+    submitBtn.disabled = true;
+    $('bulkCancelBtn').disabled = true;
+    $('bulkProgress').style.display = 'block';
+    let imported = 0;
+    let failed = 0;
+    for(const p of validProducts){
+      try{
+        await addDoc(collection(db, 'products'), {
+          title: p.title,
+          link: p.link,
+          price: p.price || '',
+          category: p.category || '',
+          note: p.note || '',
+          image: p.image || '',
+          createdAt: serverTimestamp()
+        });
+        imported++;
+      }catch(err){
+        failed++;
+      }
+      // Update progress
+      const pct = Math.round(((imported + failed) / validProducts.length) * 100);
+      $('bulkProgressFill').style.width = pct + '%';
+      $('bulkProgressText').textContent = `Importing... ${imported + failed} of ${validProducts.length}`;
+    }
+    $('bulkProgressFill').style.width = '100%';
+    $('bulkProgressText').textContent = `Done! ${imported} imported${failed ? `, ${failed} failed` : ''}`;
+    setTimeout(()=>{
+      closeBulkModal();
+      $('bulkCancelBtn').disabled = false;
+      if(failed > 0){
+        showToast(`${imported} products imported, ${failed} failed`);
+      } else {
+        showToast(`${imported} product${imported !== 1 ? 's' : ''} imported successfully!`);
+      }
+    }, 1200);
+  });
+  // ========================================================
+  //  END BULK IMPORT
+  // ========================================================
   document.addEventListener('keydown', (e)=>{
     if(e.key==='Escape'){
       if(overlay.classList.contains('open')) closeModal();
+      if(bulkOverlay.classList.contains('open')) closeBulkModal();
       if(loginOverlay.classList.contains('open')) loginOverlay.classList.remove('open');
     }
   });
-
   // ---------- Header editable fields ----------
   $('siteTitle').addEventListener('blur', saveMeta);
   $('siteTagline').addEventListener('blur', saveMeta);
   $('siteTitle').addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); e.target.blur(); } });
-
   // ---------- Menu ----------
   const menu = $('menu');
   $('menuBtn').addEventListener('click', (e)=>{ e.stopPropagation(); menu.classList.toggle('open'); });
   document.addEventListener('click', ()=> menu.classList.remove('open'));
-
   $('exportBtn').addEventListener('click', ()=>{
     const payload = { products, meta: { title: $('siteTitle').textContent, tagline: $('siteTagline').textContent } };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' });
@@ -1090,7 +1534,6 @@ const auth = getAuth(app);
     a.click();
     showToast('Backup downloaded');
   });
-
   $('importBtn').addEventListener('click', ()=> $('importFile').click());
   $('importFile').addEventListener('change', (e)=>{
     if(!isAdmin){ showToast('Sign in as admin first.'); return; }
@@ -1121,7 +1564,6 @@ const auth = getAuth(app);
     };
     reader.readAsText(file);
   });
-
   $('clearBtn').addEventListener('click', async ()=>{
     if(!isAdmin) return;
     if(confirm('Delete ALL products? This cannot be undone.')){
@@ -1133,12 +1575,10 @@ const auth = getAuth(app);
       }
     }
   });
-
   // ---------- Init ----------
   loadMeta();
   applyAdminUI();
 })();
 </script>
-
 </body>
 </html>
